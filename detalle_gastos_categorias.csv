@@ -1,0 +1,10 @@
+Categoría,Tipo,Frecuencia,Base_imponible,IVA_soportado,Retención,Pago_mensual,Pago_trimestral,SS_empresa,Total_mensual,Descripción
+Alquiler,Operativo,Mensual,350,73.5,66.5,357.0,0.0,0,357.0,Alquiler local comercial + IVA - Retención
+Marketing,Operativo,Mensual,1000,210.0,150.0,1060.0,0.0,0,1060.0,Servicios marketing profesional + IVA - Retención
+Nóminas,Operativo,Mensual,592,0.0,0.0,554.7,0.0,200,754.7,Salario media jornada + Seg. Social empresa
+Financiación,Operativo,Mensual,0,0.0,0.0,132.96,0.0,0,132.96,Cuota financiación equipos informáticos
+Otros gastos,Operativo,Mensual,200,42.0,0.0,242.0,0.0,0,242.0,"Seguros, software, material oficina + IVA"
+IVA trimestral,Fiscal,Trimestral,0,0.0,0.0,0.0,1543.5,0,0.0,Liquidación IVA trimestral (repercutido - soportado)
+IRPF Mod 115,Fiscal,Trimestral,350,0.0,0.0,0.0,199.5,0,0.0,Retenciones alquiler a ingresar trimestralmente
+IRPF Mod 111,Fiscal,Trimestral,1000,0.0,0.0,0.0,450.0,0,0.0,Retenciones servicios profesionales trimestre
+Seguridad Social,Laboral,Mensual,0,0.0,0.0,0.0,0.0,200,200.0,Cuotas Seg. Social (pago mes vencido)

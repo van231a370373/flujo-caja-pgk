@@ -1,0 +1,20 @@
+Mes,Fecha_limite,Obligación,Tipo,Importe_estimado
+Enero,20/01/2026,"Mod 111, 115 - Retenciones 4T 2025",Retenciones,649.5
+Enero,30/01/2026,Mod 303 - IVA 4T 2025,IVA,1543.5
+Enero,31/01/2026,Seguridad Social Dic 2025,SS,200.0
+Febrero,27/02/2026,Seguridad Social Ene 2026,SS,200.0
+Abril,20/04/2026,"Mod 111, 115 - Retenciones 1T 2026",Retenciones,649.5
+Abril,20/04/2026,Mod 303 - IVA 1T 2026,IVA,1543.5
+Abril,20/04/2026,Mod 130 - Pago fracc. IRPF 1T,IRPF,0.0
+Abril,30/04/2026,Seguridad Social Feb 2026,SS,200.0
+Mayo,30/05/2026,Seguridad Social Mar 2026,SS,200.0
+Julio,20/07/2026,"Mod 111, 115 - Retenciones 2T 2026",Retenciones,649.5
+Julio,20/07/2026,Mod 303 - IVA 2T 2026,IVA,1543.5
+Julio,20/07/2026,Mod 130 - Pago fracc. IRPF 2T,IRPF,0.0
+Julio,31/07/2026,Seguridad Social May 2026,SS,200.0
+Agosto,31/08/2026,Seguridad Social Jun 2026,SS,200.0
+Octubre,20/10/2026,"Mod 111, 115 - Retenciones 3T 2026",Retenciones,649.5
+Octubre,20/10/2026,Mod 303 - IVA 3T 2026,IVA,1543.5
+Octubre,20/10/2026,Mod 130 - Pago fracc. IRPF 3T,IRPF,0.0
+Octubre,31/10/2026,Seguridad Social Ago 2026,SS,200.0
+Noviembre,30/11/2026,Seguridad Social Sep 2026,SS,200.0

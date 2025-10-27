@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polska Grupa Konsultingowa - Gestor de Tesorería</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="company-name">Polska Grupa<br>Konsultingowa</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="detalle">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Detalle Mensual</span>
+            </button>
+            <button class="nav-item" data-view="categorias">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Categorías</span>
+            </button>
+            <button class="nav-item" data-view="calendario">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">Calendario Fiscal</span>
+            </button>
+            <button class="nav-item" data-view="configuracion">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Configuración</span>
+            </button>
+            <button class="nav-item" data-view="exportar">
+                <span class="nav-icon">📤</span>
+                <span class="nav-text">Exportar</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <p>© 2025 Polska Grupa Konsultingowa</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- VISTA 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+            <div class="page-header">
+                <h2>Dashboard de Tesorería</h2>
+                <p class="subtitle">Proyección de Flujos de Caja 2026</p>
+            </div>
+
+            <!-- Barra de Filtros Avanzados -->
+            <div class="filter-bar-dashboard">
+                <div class="filter-group">
+                    <label class="filter-label">Período:</label>
+                    <select class="filter-select" id="periodo-filter">
+                        <option value="all">Todo el año</option>
+                        <option value="q1">Q1 (Ene-Mar)</option>
+                        <option value="q2">Q2 (Abr-Jun)</option>
+                        <option value="q3">Q3 (Jul-Sep)</option>
+                        <option value="q4">Q4 (Oct-Dic)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Vista:</label>
+                    <select class="filter-select" id="vista-filter">
+                        <option value="all">Todos los KPIs</option>
+                        <option value="operativo">Solo Operativo</option>
+                        <option value="impuestos">Solo Impuestos</option>
+                        <option value="neto">Solo Neto</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Buscar:</label>
+                    <input type="text" class="filter-search" id="search-filter" placeholder="Buscar en datos...">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Tema:</label>
+                    <button class="theme-toggle" id="theme-toggle">
+                        <span class="theme-icon">🌙</span>
+                        <span class="theme-text">Modo Oscuro</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid" id="kpi-grid">
+                <div class="kpi-card kpi-success" data-kpi="operativo">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-label">Flujo Operativo Mensual Promedio</h3>
+                        <p class="kpi-value" id="kpi-flujo-operativo">2.293,33 €</p>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-warning" data-kpi="impuestos">
+                    <div class="kpi-icon">📋</div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-label">Impuestos Mensuales Promedio</h3>
+                        <p class="kpi-value" id="kpi-impuestos">914,33 €</p>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-info" data-kpi="neto">
+                    <div class="kpi-icon">💼</div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-label">Flujo Neto Anual</h3>
+                        <p class="kpi-value" id="kpi-flujo-neto">16.547,96 €</p>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-primary" data-kpi="tesoreria">
+                    <div class="kpi-icon">💎</div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-label">Tesorería Final Proyectada</h3>
+                        <p class="kpi-value" id="kpi-tesoreria-final">16.547,96 €</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chart -->
+            <div class="chart-container chart-widget" data-chart="flujos">
+                <div class="chart-header">
+                    <h3 class="chart-title">Flujo Operativo vs Flujo Neto Mensual</h3>
+                    <div class="chart-controls">
+                        <button class="chart-control-btn" data-action="fullscreen">⛶</button>
+                        <button class="chart-control-btn" data-action="export">📥</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper" style="height: 350px;">
+                    <canvas id="chart-flujos"></canvas>
+                </div>
+            </div>
+
+            <!-- Secondary Chart -->
+            <div class="chart-container chart-widget" data-chart="tesoreria">
+                <div class="chart-header">
+                    <h3 class="chart-title">Tesorería Acumulada</h3>
+                    <div class="chart-controls">
+                        <button class="chart-control-btn" data-action="fullscreen">⛶</button>
+                        <button class="chart-control-btn" data-action="export">📥</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper" style="height: 300px;">
+                    <canvas id="chart-tesoreria"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 2: DETALLE MENSUAL -->
+        <section id="view-detalle" class="view">
+            <div class="page-header">
+                <h2>Detalle Mensual de Flujos</h2>
+                <p class="subtitle">Desglose completo de ingresos, gastos e impuestos por mes</p>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="table-mensual">
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Ingresos</th>
+                            <th>Gastos</th>
+                            <th>Flujo Operativo</th>
+                            <th>IVA 303</th>
+                            <th>IRPF 115</th>
+                            <th>IRPF 111</th>
+                            <th>Seg. Social</th>
+                            <th>Total Impuestos</th>
+                            <th>Flujo Neto</th>
+                            <th>Tesorería Acum.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-mensual">
+                        <!-- Filled by JS -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td><strong>TOTAL ANUAL</strong></td>
+                            <td id="total-ingresos">-</td>
+                            <td id="total-gastos">-</td>
+                            <td id="total-flujo-operativo">-</td>
+                            <td id="total-iva">-</td>
+                            <td id="total-irpf115">-</td>
+                            <td id="total-irpf111">-</td>
+                            <td id="total-ss">-</td>
+                            <td id="total-impuestos">-</td>
+                            <td id="total-flujo-neto">-</td>
+                            <td id="total-tesoreria">-</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- VISTA 3: CATEGORÍAS -->
+        <section id="view-categorias" class="view">
+            <div class="page-header">
+                <h2>Análisis de Gastos por Categoría</h2>
+                <p class="subtitle">Distribución y detalle de gastos operativos y fiscales</p>
+            </div>
+
+            <div class="categorias-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Distribución de Gastos e Impuestos</h3>
+                    <div class="chart-wrapper" style="height: 400px;">
+                        <canvas id="chart-categorias"></canvas>
+                    </div>
+                </div>
+
+                <div class="categorias-summary">
+                    <h3 class="chart-title">Resumen por Categoría</h3>
+                    <div id="categorias-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 class="chart-title">Detalle Completo de Categorías</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Tipo</th>
+                            <th>Frecuencia</th>
+                            <th>Importe Mensual</th>
+                            <th>Importe Anual</th>
+                            <th>% sobre Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-categorias">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VISTA 4: CALENDARIO FISCAL -->
+        <section id="view-calendario" class="view">
+            <div class="page-header">
+                <h2>Calendario de Obligaciones Fiscales 2026</h2>
+                <p class="subtitle">Fechas límite y pagos programados</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="IVA">IVA</button>
+                <button class="filter-btn" data-filter="Retenciones">Retenciones</button>
+                <button class="filter-btn" data-filter="SS">Seguridad Social</button>
+            </div>
+
+            <div class="legend-bar">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #3b82f6;"></span>
+                    <span>IVA (Mod 303)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #f97316;"></span>
+                    <span>Retenciones IRPF (Mod 111, 115)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #10b981;"></span>
+                    <span>Seguridad Social</span>
+                </div>
+            </div>
+
+            <div class="calendario-timeline" id="calendario-timeline">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- VISTA 5: CONFIGURACIÓN -->
+        <section id="view-configuracion" class="view">
+            <div class="page-header">
+                <h2>Configuración de Parámetros</h2>
+                <p class="subtitle">Modifica los valores para recalcular las proyecciones</p>
+            </div>
+
+            <form id="form-config" class="config-form">
+                <!-- Sección Ingresos -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="ingresos">
+                        <h3>💼 Ingresos</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-ingresos">
+                        <div class="form-group">
+                            <label class="form-label">Ingresos mensuales base (€)</label>
+                            <input type="number" class="form-control" name="ingresos_base" value="4000" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% IVA ingresos</label>
+                            <select class="form-control" name="iva_ingresos">
+                                <option value="4">4%</option>
+                                <option value="10">10%</option>
+                                <option value="21" selected>21%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Alquiler -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="alquiler">
+                        <h3>🏢 Alquiler</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-alquiler">
+                        <div class="form-group">
+                            <label class="form-label">Base mensual alquiler (€)</label>
+                            <input type="number" class="form-control" name="alquiler_base" value="350" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% Retención IRPF</label>
+                            <input type="number" class="form-control" name="alquiler_retencion" value="19" step="1" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% IVA</label>
+                            <select class="form-control" name="alquiler_iva">
+                                <option value="0">0% (Exento)</option>
+                                <option value="21" selected>21%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Marketing -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="marketing">
+                        <h3>📢 Marketing / Servicios Profesionales</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-marketing">
+                        <div class="form-group">
+                            <label class="form-label">Base mensual (€)</label>
+                            <input type="number" class="form-control" name="marketing_base" value="1000" step="50">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% Retención IRPF</label>
+                            <select class="form-control" name="marketing_retencion">
+                                <option value="7">7%</option>
+                                <option value="15" selected>15%</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% IVA</label>
+                            <select class="form-control" name="marketing_iva">
+                                <option value="21" selected>21%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Nóminas -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="nominas">
+                        <h3>👥 Nóminas</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-nominas">
+                        <div class="form-group">
+                            <label class="form-label">Salario bruto mensual (€)</label>
+                            <input type="number" class="form-control" name="salario_bruto" value="592" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% Jornada</label>
+                            <input type="number" class="form-control" name="jornada_porcentaje" value="50" step="5" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Seguridad Social empresa (€)</label>
+                            <input type="number" class="form-control" name="ss_empresa" value="200" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% SS trabajador</label>
+                            <input type="number" class="form-control" name="ss_trabajador" value="6.35" step="0.1" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Financiación -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="financiacion">
+                        <h3>💳 Financiación</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-financiacion">
+                        <div class="form-group">
+                            <label class="form-label">Principal (€)</label>
+                            <input type="number" class="form-control" name="financiacion_principal" value="3000" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">TAE (%)</label>
+                            <input type="number" class="form-control" name="financiacion_tae" value="6" step="0.1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Plazo (meses)</label>
+                            <input type="number" class="form-control" name="financiacion_meses" value="24" step="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cuota mensual calculada</label>
+                            <input type="text" class="form-control" id="cuota-calculada" readonly value="132,96 €">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Escenarios -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="escenarios">
+                        <h3>🎯 Escenarios de Proyección</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-escenarios">
+                        <div class="form-group">
+                            <label class="form-label">Escenario actual</label>
+                            <select class="form-control" id="escenario-select">
+                                <option value="base">Base (Actual)</option>
+                                <option value="optimista">Optimista (+20% ingresos)</option>
+                                <option value="pesimista">Pesimista (-15% ingresos)</option>
+                                <option value="conservador">Conservador (-10% gastos)</option>
+                            </select>
+                        </div>
+                        <div class="scenario-buttons">
+                            <button type="button" class="btn btn--secondary" onclick="aplicarEscenario()">Aplicar Escenario</button>
+                            <button type="button" class="btn btn--outline" onclick="compararEscenarios()">Comparar Escenarios</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Otros Gastos -->
+                <div class="config-section">
+                    <div class="section-header" data-toggle="otros">
+                        <h3>📦 Otros Gastos</h3>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="section-otros">
+                        <div class="form-group">
+                            <label class="form-label">Base mensual (€)</label>
+                            <input type="number" class="form-control" name="otros_gastos_base" value="200" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">% IVA</label>
+                            <select class="form-control" name="otros_gastos_iva">
+                                <option value="21" selected>21%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary btn--lg btn--full-width">🔄 RECALCULAR PROYECCIÓN</button>
+                    <button type="button" class="btn btn--secondary btn--lg btn--full-width" id="btn-restaurar">↺ RESTAURAR VALORES ORIGINALES</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- VISTA 6: EXPORTAR -->
+        <section id="view-exportar" class="view">
+            <div class="page-header">
+                <h2>Exportar e Imprimir</h2>
+                <p class="subtitle">Genera informes para compartir o guardar</p>
+            </div>
+
+            <div class="export-grid">
+                <div class="export-card">
+                    <div class="export-icon">📄</div>
+                    <h3>Resumen Ejecutivo</h3>
+                    <p>Genera un informe PDF con los KPIs principales y tabla resumen</p>
+                    <button class="btn btn--primary" onclick="exportarResumen()">Generar PDF</button>
+                </div>
+                <div class="export-card">
+                    <div class="export-icon">📊</div>
+                    <h3>Tabla Completa CSV</h3>
+                    <p>Exporta el detalle mensual completo en formato CSV</p>
+                    <button class="btn btn--primary" onclick="exportarCSV()">Descargar CSV</button>
+                </div>
+                <div class="export-card">
+                    <div class="export-icon">📈</div>
+                    <h3>Datos Completos Excel</h3>
+                    <p>Exporta toda la información en formato Excel con múltiples hojas</p>
+                    <button class="btn btn--primary" onclick="exportarExcel()">Descargar Excel</button>
+                </div>
+                <div class="export-card">
+                    <div class="export-icon">📅</div>
+                    <h3>Calendario Fiscal</h3>
+                    <p>Exporta las fechas y obligaciones fiscales del año</p>
+                    <button class="btn btn--primary" onclick="exportarCalendario()">Descargar Calendario</button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h3>Vista Previa del Resumen</h3>
+                <div class="preview-content" id="preview-content">
+                    <div class="preview-header">
+                        <h2>Polska Grupa Konsultingowa</h2>
+                        <h3>Informe de Tesorería 2026</h3>
+                    </div>
+                    <div class="preview-kpis">
+                        <div class="preview-kpi">
+                            <strong>Flujo Operativo Anual:</strong>
+                            <span id="preview-flujo-op">27.520,00 €</span>
+                        </div>
+                        <div class="preview-kpi">
+                            <strong>Total Impuestos:</strong>
+                            <span id="preview-impuestos">10.972,00 €</span>
+                        </div>
+                        <div class="preview-kpi">
+                            <strong>Flujo Neto Anual:</strong>
+                            <span id="preview-flujo-neto">16.547,96 €</span>
+                        </div>
+                        <div class="preview-kpi">
+                            <strong>Tesorería Final:</strong>
+                            <span id="preview-tesoreria">16.547,96 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

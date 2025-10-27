@@ -1,0 +1,81 @@
+{
+  "INGRESOS": {
+    "ingresos_mensuales_base": 4000,
+    "iva_ingresos": 21,
+    "descripcion": "Ingresos mensuales estimados de servicios"
+  },
+  "ALQUILER": {
+    "base_mensual": 350,
+    "iva": 21,
+    "retencion_irpf": 19,
+    "modelo": "115",
+    "descripcion": "Alquiler local comercial"
+  },
+  "MARKETING": {
+    "base_mensual": 1000,
+    "iva": 21,
+    "retencion_irpf": 15,
+    "modelo": "111",
+    "descripcion": "Servicios profesionales de marketing"
+  },
+  "NOMINA": {
+    "salario_bruto_mensual": 592,
+    "porcentaje_jornada": 50,
+    "seguridad_social_empresa": 200,
+    "seguridad_social_trabajador": 6.35,
+    "retencion_irpf": 0,
+    "descripcion": "Trabajador media jornada (20h/semana)"
+  },
+  "FINANCIACION": {
+    "principal": 3000,
+    "tae_anual": 6,
+    "plazo_meses": 24,
+    "cuota_mensual": 132.96,
+    "descripcion": "Financiación equipos informáticos"
+  },
+  "OTROS_GASTOS": {
+    "base_mensual": 200,
+    "iva": 21,
+    "descripcion": "Seguros, software, material oficina"
+  },
+  "IMPUESTOS": {
+    "iva_trimestral": {
+      "meses_presentacion": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "fecha_limite": "20 del mes (30 para 4T)",
+      "modelo": "303"
+    },
+    "retenciones_trimestral": {
+      "meses_presentacion": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "fecha_limite": "20 del mes",
+      "modelos": [
+        "111",
+        "115"
+      ]
+    },
+    "seguridad_social": {
+      "frecuencia": "Mensual mes vencido",
+      "fecha_limite": "Último día hábil del mes"
+    },
+    "pago_fraccionado_irpf": {
+      "meses_presentacion": [
+        4,
+        7,
+        10,
+        1
+      ],
+      "fecha_limite": "20 del mes (30 para 4T)",
+      "modelo": "130",
+      "descripcion": "Solo si eres autónomo en estimación directa"
+    }
+  }
+}
